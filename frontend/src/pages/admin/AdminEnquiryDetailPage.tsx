@@ -185,7 +185,7 @@ export const AdminEnquiryDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto py-16 text-center space-y-4">
-        <div className="w-8 h-8 border-2 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto" />
         <p className="text-xs text-slate-500">Loading enquiry dossier #{id}...</p>
       </div>
     );
@@ -236,7 +236,7 @@ export const AdminEnquiryDetailPage: React.FC = () => {
           </Link>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-200/60 font-mono">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/60 font-mono">
                 {getPrefix()}
                 {String(id).padStart(5, "0")}
               </span>
@@ -308,7 +308,7 @@ export const AdminEnquiryDetailPage: React.FC = () => {
             <CardContent className="p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 className="font-heading text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-purple-700" />
+                  <Building2 className="w-4 h-4 text-slate-700" />
                   <span>Customer &amp; Organization Details</span>
                 </h3>
                 <span className="text-[11px] text-slate-400 font-mono">Verified Lead</span>
@@ -364,13 +364,13 @@ export const AdminEnquiryDetailPage: React.FC = () => {
               <CardContent className="p-6 space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <h3 className="font-heading text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <FileCheck className="w-4 h-4 text-purple-700" />
+                    <FileCheck className="w-4 h-4 text-slate-700" />
                     <span>Commercial Equipment Selection</span>
                   </h3>
                   {quoteData.product && (
                     <Link
                       to={`/products/${quoteData.product.slug}`}
-                      className="text-xs text-purple-700 hover:text-purple-800 font-medium inline-flex items-center gap-1"
+                      className="text-xs text-sky-700 hover:text-sky-900 font-medium inline-flex items-center gap-1"
                       target="_blank"
                     >
                       <span>Catalogue Specs</span>
@@ -381,9 +381,9 @@ export const AdminEnquiryDetailPage: React.FC = () => {
 
                 <div className="space-y-4 text-xs">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-3 rounded-lg bg-purple-50/50 border border-purple-100">
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                       <span className="text-slate-500 text-[11px] block">Requested Equipment Model</span>
-                      <span className="font-bold text-purple-900 text-sm mt-0.5 block">
+                      <span className="font-bold text-slate-900 text-sm mt-0.5 block">
                         {quoteData.product_name || quoteData.product?.name || "Standard Power Line"}
                       </span>
                     </div>
@@ -428,24 +428,24 @@ export const AdminEnquiryDetailPage: React.FC = () => {
               <CardContent className="p-6 space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <h3 className="font-heading text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-purple-700" />
+                    <Layers className="w-4 h-4 text-slate-700" />
                     <span>Technical Architecture Specifications</span>
                   </h3>
-                  <span className="text-[11px] text-purple-700 font-semibold uppercase">R&amp;D Evaluation</span>
+                  <span className="text-[11px] text-amber-700 font-semibold uppercase">R&amp;D Evaluation</span>
                 </div>
 
                 <div className="space-y-4 text-xs">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-3 rounded-lg bg-purple-50/50 border border-purple-100">
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                       <span className="text-slate-500 text-[11px] block">Equipment Line</span>
-                      <span className="font-bold text-purple-900 mt-0.5 block">
+                      <span className="font-bold text-slate-900 mt-0.5 block">
                         {customData.product || "Custom Power Setup"}
                       </span>
                     </div>
 
-                    <div className="p-3 rounded-lg bg-purple-50/50 border border-purple-100">
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                       <span className="text-slate-500 text-[11px] block">Capacity Rating</span>
-                      <span className="font-bold text-purple-900 mt-0.5 block">
+                      <span className="font-bold text-slate-900 mt-0.5 block">
                         {customData.capacity || "Custom Load"}
                       </span>
                     </div>
@@ -540,7 +540,7 @@ export const AdminEnquiryDetailPage: React.FC = () => {
               <CardContent className="p-6 space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <h3 className="font-heading text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4 text-purple-700" />
+                    <MessageSquare className="w-4 h-4 text-slate-700" />
                     <span>Inquiry Message Subject &amp; Body</span>
                   </h3>
                 </div>
@@ -570,11 +570,11 @@ export const AdminEnquiryDetailPage: React.FC = () => {
         {/* Right Column: Workflow Lifecycle & Audit (1 col) */}
         <div className="space-y-6">
           {/* Card: Status Lifecycle Controller */}
-          <Card className="shadow-xs border-purple-200/80">
+          <Card className="shadow-xs border-slate-200">
             <CardContent className="p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 className="font-heading text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-purple-700" />
+                  <ShieldCheck className="w-4 h-4 text-amber-600" />
                   <span>Workflow Status</span>
                 </h3>
               </div>
@@ -586,7 +586,7 @@ export const AdminEnquiryDetailPage: React.FC = () => {
                 <select
                   value={currentStatus}
                   onChange={(e) => setCurrentStatus(e.target.value)}
-                  className="w-full py-2 px-3 text-xs rounded-lg border border-slate-300 bg-white font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full py-2 px-3 text-xs rounded-lg border border-slate-300 bg-white font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
                 >
                   {enquiryType === "contact" ? (
                     <>

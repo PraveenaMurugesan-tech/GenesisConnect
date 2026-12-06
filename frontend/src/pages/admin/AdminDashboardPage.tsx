@@ -52,7 +52,7 @@ export const AdminDashboardPage: React.FC = () => {
               <Zap className="w-3.5 h-3.5 text-emerald-600 fill-emerald-500" />
               Administrative CMS Console
             </span>
-            <span className="text-xs text-slate-400 font-mono">Phase 6 Active</span>
+            <span className="text-xs text-slate-400 font-mono">Phase 7 Active</span>
           </div>
           <h1 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             Welcome back, {stats?.admin?.name || "Genesis Administrator"}
@@ -193,6 +193,10 @@ export const AdminDashboardPage: React.FC = () => {
                   <>
                     <span className="font-semibold text-purple-700">
                       {stats.enquiry_counts.new_quote_requests} new quotes
+                    </span>
+                    <span>•</span>
+                    <span className="font-semibold text-purple-700">
+                      {stats.enquiry_counts.open_custom_requirements} open reqs
                     </span>
                     <span>•</span>
                     <span>{stats.enquiry_counts.new_contact_messages} unread</span>

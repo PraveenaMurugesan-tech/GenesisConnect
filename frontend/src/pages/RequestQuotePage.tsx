@@ -2,14 +2,10 @@ import React, { useState, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   CheckCircle2,
-  HelpCircle,
   ChevronRight,
-  ShieldCheck,
   Send,
-  Building2,
   Mail,
   Phone,
-  FileText,
 } from "lucide-react";
 import { Container } from "../components/common/Container";
 import { SectionHeader } from "../components/common/SectionHeader";
@@ -17,7 +13,6 @@ import { Input } from "../components/ui/Input";
 import { Select } from "../components/ui/Select";
 import { Textarea } from "../components/ui/Textarea";
 import { Button } from "../components/ui/Button";
-import { Card, CardContent } from "../components/ui/Card";
 import { getProducts, getProductBySlug } from "../services/productService";
 import { submitQuoteRequest } from "../services/enquiryService";
 import { Product } from "../types";
@@ -93,7 +88,6 @@ export const RequestQuotePage: React.FC = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
 
-    // Clear error for field if user types
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
@@ -190,269 +184,254 @@ export const RequestQuotePage: React.FC = () => {
   };
 
   return (
-    <div className="py-10 sm:py-14 space-y-12">
-      <Container size="md">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link to="/" className="hover:text-slate-900 transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-slate-800 font-semibold">Request a Quote</span>
-        </nav>
+    <div className="bg-white">
+      {/* Header */}
+      <section className="py-12 sm:py-16 bg-[#f7f8fa] border-b border-[#d8dee6]">
+        <Container size="md">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#6b7280] mb-6">
+            <Link to="/" className="hover:text-[#111827] transition-colors">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-[#6b7280]" aria-hidden="true" />
+            <span className="text-[#111827] font-semibold">Request a Quote</span>
+          </nav>
 
-        {/* Section Header */}
-        <SectionHeader
-          badge="Commercial Procurement"
-          title="Request an Equipment Quotation"
-          subtitle="Submit your power requirements and our commercial engineering department will prepare a formal technical and commercial proposal."
-          className="mb-8"
-        />
+          <SectionHeader
+            badge="Commercial Procurement"
+            title="Request an Equipment Quotation"
+            subtitle="Submit your power requirements and our engineering department will prepare a technical and commercial proposal."
+            className="mb-0"
+          />
+        </Container>
+      </section>
 
-        {/* Commercial Engineering Guarantee Notice */}
-        <div className="p-4 rounded-xl bg-sky-50 border border-sky-200 flex items-start gap-3 text-xs text-sky-900 mb-8">
-          <ShieldCheck className="w-5 h-5 text-sky-700 flex-shrink-0 mt-0.5" />
-          <div>
-            <span className="font-bold">Official Technical Review:</span>
-            {" "}Quotations submitted via GenesisConnect are reviewed directly by senior application engineers with certified sizing for industrial UPS, stabilizers, and medical equipment.
+      {/* Main Body */}
+      <section className="py-12 sm:py-16">
+        <Container size="md" className="space-y-8">
+          <div className="p-4 rounded-[4px] bg-[#f7f8fa] border border-[#d8dee6] text-xs sm:text-sm text-[#4b5563]">
+            <strong className="text-[#111827]">Technical Review:</strong>{" "}
+            Quotations submitted via GenesisConnect are reviewed directly by application engineers for industrial UPS, stabilizers, and medical equipment sizing.
           </div>
-        </div>
 
-        {serverError && (
-          <div
-            role="alert"
-            className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between mb-6 shadow-xs"
-          >
-            <span>{serverError}</span>
-            <button
-              type="button"
-              onClick={() => setServerError(null)}
-              className="text-rose-600 hover:text-rose-800 font-bold ml-4"
+          {serverError && (
+            <div
+              role="alert"
+              className="p-4 rounded-[4px] bg-[#fef2f2] border border-[#b91c1c]/30 text-[#b91c1c] text-xs flex items-center justify-between"
             >
-              Dismiss
-            </button>
-          </div>
-        )}
-
-
-        {submitted ? (
-          /* Submission Confirmation View */
-          <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center shadow-industrial space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto">
-              <CheckCircle2 className="w-8 h-8" />
+              <span>{serverError}</span>
+              <button
+                type="button"
+                onClick={() => setServerError(null)}
+                className="font-semibold underline ml-4"
+              >
+                Dismiss
+              </button>
             </div>
+          )}
 
-            <div className="space-y-2">
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Quotation Request Recorded
-              </h2>
-              <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Thank you for submitting your enquiry to <strong>Genesis Power Equipments Pvt. Ltd.</strong>
-              </p>
-            </div>
+          {submitted ? (
+            <div className="bg-white rounded-[4px] border border-[#d8dee6] p-8 sm:p-12 text-center space-y-6">
+              <div className="w-14 h-14 rounded-[4px] bg-[#f0fdf4] border border-[#15803d]/30 flex items-center justify-center text-[#15803d] mx-auto">
+                <CheckCircle2 className="w-7 h-7" />
+              </div>
 
-            {/* Simulated Quotation Dossier Reference */}
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 max-w-md mx-auto text-left space-y-2.5 text-xs text-slate-700">
-              <div className="flex justify-between border-b border-slate-200 pb-2">
-                <span className="text-slate-500">Enquiry Reference:</span>
-                <span className="font-mono font-bold text-slate-900">{quoteReference}</span>
+              <div className="space-y-2">
+                <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#111827] tracking-tight">
+                  Quotation Request Recorded
+                </h2>
+                <p className="text-sm text-[#4b5563] max-w-md mx-auto leading-relaxed">
+                  Thank you for submitting your enquiry to{" "}
+                  <strong className="text-[#111827]">Genesis Power Equipments Pvt. Ltd.</strong>
+                </p>
               </div>
-              <div className="flex justify-between border-b border-slate-200 pb-2">
-                <span className="text-slate-500">Contact Representative:</span>
-                <span className="font-semibold text-slate-800">{formData.customerName}</span>
-              </div>
-              <div className="flex justify-between border-b border-slate-200 pb-2">
-                <span className="text-slate-500">Company / Plant:</span>
-                <span className="font-semibold text-slate-800">{formData.companyName}</span>
-              </div>
-              <div className="flex justify-between border-b border-slate-200 pb-2">
-                <span className="text-slate-500">Selected Equipment:</span>
-                <span className="font-semibold text-sky-700">
-                  {allProducts.find((p) => p.slug === formData.productSlug)?.name || formData.productSlug}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Official Email:</span>
-                <span className="font-mono text-slate-800">{formData.email}</span>
-              </div>
-            </div>
 
-            <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              In production, our commercial engineering team prepares formal equipment specifications and commercial proposals within 2 business hours.
-            </p>
+              <div className="p-5 rounded-[4px] bg-[#f7f8fa] border border-[#d8dee6] max-w-md mx-auto text-left space-y-2.5 text-xs text-[#4b5563]">
+                <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                  <span>Enquiry Reference:</span>
+                  <span className="font-mono font-semibold text-[#111827]">{quoteReference}</span>
+                </div>
+                <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                  <span>Contact Representative:</span>
+                  <span className="font-semibold text-[#111827]">{formData.customerName}</span>
+                </div>
+                <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                  <span>Company / Plant:</span>
+                  <span className="font-semibold text-[#111827]">{formData.companyName}</span>
+                </div>
+                <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                  <span>Selected Equipment:</span>
+                  <span className="font-semibold text-[#0f2137]">
+                    {allProducts.find((p) => p.slug === formData.productSlug)?.name || formData.productSlug}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Official Email:</span>
+                  <span className="font-mono text-[#111827]">{formData.email}</span>
+                </div>
+              </div>
 
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
-              <Button variant="outline" size="md" onClick={handleReset}>
-                Submit Another Quotation Request
-              </Button>
-              <Link to="/products">
-                <Button variant="accent" size="md">
-                  Return to Products Catalog
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+                <Button variant="editorialOutline" size="md" onClick={handleReset}>
+                  Submit Another Quotation Request
                 </Button>
-              </Link>
+                <Link to="/products">
+                  <Button variant="editorial" size="md">
+                    Return to Products Catalog
+                  </Button>
+                </Link>
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="space-y-6">
-            {/* Preselected Product Context Confirmation */}
-            {selectedProductDetails && (
-              <div className="p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-md border border-slate-800">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold flex-shrink-0">
-                    ✓
-                  </div>
+          ) : (
+            <div className="space-y-6">
+              {selectedProductDetails && (
+                <div className="p-4 rounded-[4px] bg-[#0f2137] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                   <div>
-                    <div className="text-[11px] text-slate-400 uppercase font-mono tracking-wider">
+                    <div className="text-[11px] text-white/70 uppercase tracking-[0.08em]">
                       Selected Catalogue Item
                     </div>
-                    <div className="font-semibold text-sm text-white">
+                    <div className="font-semibold text-sm text-white mt-0.5">
                       {selectedProductDetails.name}{" "}
-                      <span className="text-amber-400 text-xs font-normal">
+                      <span className="text-white/75 text-xs font-normal">
                         ({selectedProductDetails.category})
                       </span>
                     </div>
                   </div>
+                  <Link
+                    to={`/products/${selectedProductDetails.slug}`}
+                    className="text-white hover:underline font-medium flex-shrink-0 self-start sm:self-auto"
+                  >
+                    View Technical Specifications
+                  </Link>
                 </div>
-                <Link
-                  to={`/products/${selectedProductDetails.slug}`}
-                  className="text-sky-400 hover:text-sky-300 font-medium underline underline-offset-2 flex-shrink-0 self-start sm:self-auto"
-                >
-                  View Technical Specifications →
-                </Link>
-              </div>
-            )}
+              )}
 
-            {/* Main Quotation Form */}
-            <Card className="shadow-industrial-lg">
-            <CardContent className="p-6 sm:p-10">
-              <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-                {/* Section 1: Customer Details */}
-                <div className="space-y-1 border-b border-slate-100 pb-4">
-                  <h3 className="font-heading text-base font-bold text-slate-900 flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-sky-700" />
-                    1. Customer &amp; Organization Details
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Contact person and company details for quotation addressing.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <Input
-                    label="Contact Person Name *"
-                    name="customerName"
-                    value={formData.customerName}
-                    onChange={handleChange}
-                    placeholder="e.g. S. Ramaswamy"
-                    error={errors.customerName}
-                    required
-                  />
-
-                  <Input
-                    label="Company / Facility Name *"
-                    name="companyName"
-                    value={formData.companyName}
-                    onChange={handleChange}
-                    placeholder="e.g. Precision Manufacturing Ltd."
-                    error={errors.companyName}
-                    required
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <Input
-                    label="Official Business Email *"
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="name@company.com"
-                    leftIcon={<Mail className="w-4 h-4 text-slate-400" />}
-                    error={errors.email}
-                    required
-                  />
-
-                  <Input
-                    label="Telephone / Mobile Number *"
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="+91 98400 00000"
-                    leftIcon={<Phone className="w-4 h-4 text-slate-400" />}
-                    error={errors.phone}
-                    required
-                  />
-                </div>
-
-                {/* Section 2: Equipment Scope */}
-                <div className="space-y-1 border-b border-slate-100 pb-4 pt-3">
-                  <h3 className="font-heading text-base font-bold text-slate-900 flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-amber-600" />
-                    2. Equipment Selection &amp; Capacity Scope
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Specify the equipment model and desired power capacity.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <Select
-                    label="Equipment Line / Category *"
-                    name="productSlug"
-                    value={formData.productSlug}
-                    onChange={handleChange}
-                    options={productOptions}
-                    error={errors.productSlug}
-                    required
-                  />
-
-                  <Input
-                    label="Estimated Capacity / Load Rating"
-                    name="capacity"
-                    value={formData.capacity}
-                    onChange={handleChange}
-                    placeholder="e.g. 50 kVA, 100 kVA, 500 kVA..."
-                    helperText="Leave blank if you require Genesis to calculate site capacity"
-                  />
-                </div>
-
-                {/* Section 3: Project Requirement Notes */}
-                <div className="space-y-2">
-                  <Textarea
-                    label="Project Scope / Specific Technical Notes *"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={4}
-                    placeholder="Mention installation location, indoor/outdoor requirement, battery autonomy duration, hospital equipment brand, or specific voltage constraints..."
-                    error={errors.message}
-                    required
-                  />
-                </div>
-
-                {/* Submit Row */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <HelpCircle className="w-4 h-4 text-slate-400 flex-shrink-0" />
-                    <span>Average commercial response time: &lt; 2 business hours</span>
+              {/* Main Quotation Form */}
+              <div className="bg-white rounded-[4px] border border-[#d8dee6] p-6 sm:p-10">
+                <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+                  {/* Section 1: Customer Details */}
+                  <div className="space-y-1 border-b border-[#eef1f5] pb-4">
+                    <h2 className="font-heading text-base font-semibold text-[#111827]">
+                      1. Customer &amp; Organization Details
+                    </h2>
+                    <p className="text-xs text-[#6b7280]">
+                      Contact person and company details for quotation addressing.
+                    </p>
                   </div>
 
-                  <Button
-                    type="submit"
-                    variant="accent"
-                    size="lg"
-                    isLoading={isSubmitting}
-                    leftIcon={<Send className="w-4 h-4" />}
-                    className="w-full sm:w-auto font-semibold shadow-md"
-                  >
-                    Generate Technical Quotation
-                  </Button>
-                </div>
-              </form>
-            </CardContent>
-          </Card>
-        </div>
-      )}
-      </Container>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <Input
+                      label="Contact Person Name *"
+                      name="customerName"
+                      value={formData.customerName}
+                      onChange={handleChange}
+                      placeholder="e.g. S. Ramaswamy"
+                      error={errors.customerName}
+                      required
+                    />
+
+                    <Input
+                      label="Company / Facility Name *"
+                      name="companyName"
+                      value={formData.companyName}
+                      onChange={handleChange}
+                      placeholder="e.g. Precision Manufacturing Ltd."
+                      error={errors.companyName}
+                      required
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <Input
+                      label="Official Business Email *"
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="name@company.com"
+                      leftIcon={<Mail className="w-4 h-4 text-[#6b7280]" />}
+                      error={errors.email}
+                      required
+                    />
+
+                    <Input
+                      label="Telephone / Mobile Number *"
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="+91 98400 00000"
+                      leftIcon={<Phone className="w-4 h-4 text-[#6b7280]" />}
+                      error={errors.phone}
+                      required
+                    />
+                  </div>
+
+                  {/* Section 2: Equipment Scope */}
+                  <div className="space-y-1 border-b border-[#eef1f5] pb-4 pt-3">
+                    <h2 className="font-heading text-base font-semibold text-[#111827]">
+                      2. Equipment Selection &amp; Capacity Scope
+                    </h2>
+                    <p className="text-xs text-[#6b7280]">
+                      Specify the equipment model and desired power capacity.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <Select
+                      label="Equipment Line / Category *"
+                      name="productSlug"
+                      value={formData.productSlug}
+                      onChange={handleChange}
+                      options={productOptions}
+                      error={errors.productSlug}
+                      required
+                    />
+
+                    <Input
+                      label="Estimated Capacity / Load Rating"
+                      name="capacity"
+                      value={formData.capacity}
+                      onChange={handleChange}
+                      placeholder="e.g. 50 kVA, 100 kVA, 500 kVA"
+                      helperText="Leave blank if you require Genesis to calculate site capacity"
+                    />
+                  </div>
+
+                  {/* Section 3: Project Requirement Notes */}
+                  <div>
+                    <Textarea
+                      label="Project Scope / Specific Technical Notes *"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      rows={4}
+                      placeholder="Mention installation location, indoor/outdoor requirement, battery autonomy duration, hospital equipment brand, or specific voltage constraints..."
+                      error={errors.message}
+                      required
+                    />
+                  </div>
+
+                  {/* Submit Row */}
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#eef1f5]">
+                    <span className="text-xs text-[#6b7280]">
+                      Reviewed directly by Genesis application engineers.
+                    </span>
+
+                    <Button
+                      type="submit"
+                      variant="editorial"
+                      size="lg"
+                      isLoading={isSubmitting}
+                      leftIcon={<Send className="w-4 h-4" />}
+                      className="w-full sm:w-auto"
+                    >
+                      Submit Quotation Request
+                    </Button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+        </Container>
+      </section>
     </div>
   );
 };

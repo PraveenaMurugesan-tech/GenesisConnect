@@ -1,17 +1,16 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
-  Zap,
   Menu,
   X,
   Phone,
   Mail,
   ChevronRight,
-  ShieldCheck,
   Lock,
 } from "lucide-react";
 import { Button } from "../ui/Button";
 import { AnnouncementBanner } from "../common/AnnouncementBanner";
+import { COMPANY_INFO } from "../../data/company";
 
 export interface NavItem {
   name: string;
@@ -64,43 +63,42 @@ export const Navbar: React.FC = () => {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm border-b border-slate-200">
+    <header className="sticky top-0 z-50 bg-white border-b border-[#d8dee6]">
       {/* Dynamic Announcement Banner */}
       <AnnouncementBanner />
 
       {/* Top Utility & Contact Bar */}
-      <div className="bg-slate-900 text-slate-300 text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <div className="bg-[#0f2137] text-white/85 text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
           {/* Contact Details */}
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <a
               href="tel:+919341252590"
-              className="inline-flex items-center gap-1.5 hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400 rounded px-1"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-[2px] px-1"
             >
-              <Phone className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
-              <span>+91 93412 52590 / 24/7 Technical Support</span>
+              <Phone className="w-3.5 h-3.5 text-white/75" aria-hidden="true" />
+              <span>+91 93412 52590 (Technical Support)</span>
             </a>
             <a
-              href="mailto: genesisupsinfo@gmail.com"
-              className="hidden md:inline-flex items-center gap-1.5 hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400 rounded px-1"
+              href="mailto:genesisupsinfo@gmail.com"
+              className="hidden md:inline-flex items-center gap-1.5 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-[2px] px-1"
             >
-              <Mail className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
-              <span>genesisupsinfo@gmail.com </span>
+              <Mail className="w-3.5 h-3.5 text-white/75" aria-hidden="true" />
+              <span>genesisupsinfo@gmail.com</span>
             </a>
           </div>
 
-          {/* Compliance & Staff Portal */}
+          {/* Corporate Tagline & Staff Portal */}
           <div className="flex items-center gap-4">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-slate-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+            <span className="hidden sm:inline-flex items-center text-white/70">
               Industrial Power Systems &amp; Engineering Solutions
             </span>
-            <span className="hidden sm:inline-block text-slate-600">|</span>
+            <span className="hidden sm:inline-block text-white/30">|</span>
             <Link
               to="/admin/login"
-              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition-colors font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400 rounded px-1"
+              className="inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-[2px] px-1"
             >
-              <Lock className="w-3 h-3 text-amber-500" aria-hidden="true" />
+              <Lock className="w-3 h-3 text-white/75" aria-hidden="true" />
               <span>Staff Portal</span>
             </Link>
           </div>
@@ -113,17 +111,19 @@ export const Navbar: React.FC = () => {
           {/* Logo & Corporate Identity */}
           <Link
             to="/"
-            className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded-lg p-1"
+            className="flex items-center gap-2.5 sm:gap-3.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f2137] rounded-[4px] p-1 min-w-0"
           >
-            <div className="w-11 h-11 rounded-lg bg-slate-900 flex items-center justify-center text-amber-400 shadow-md group-hover:bg-slate-800 transition-colors">
-              <Zap className="w-6 h-6 fill-amber-400 text-amber-400" aria-hidden="true" />
-            </div>
-            <div>
-              <span className="font-heading text-xl font-bold tracking-tight text-slate-900 block leading-tight">
-                GENESIS<span className="text-amber-600 font-extrabold">CONNECT</span>
+            <img
+              src="/images/genesis-logo.png"
+              alt="Genesis"
+              className="h-7 sm:h-8 w-auto object-contain shrink-0"
+            />
+            <div className="font-heading text-[10px] sm:text-xs font-semibold tracking-[0.04em] text-[#111827] leading-tight">
+              <span className="block whitespace-nowrap">
+                {COMPANY_INFO.legalName.replace(" PRIVATE LIMITED", "")}
               </span>
-              <span className="text-[10px] uppercase tracking-wider text-slate-500 block font-semibold">
-                Genesis Power Equipments Pvt. Ltd.
+              <span className="block whitespace-nowrap">
+                PRIVATE LIMITED
               </span>
             </div>
           </Link>
@@ -140,9 +140,9 @@ export const Navbar: React.FC = () => {
                 end={item.path === "/"}
                 aria-current={location.pathname === item.path ? "page" : undefined}
                 className={({ isActive }) =>
-                  `px-3.5 py-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${isActive
-                    ? "text-sky-700 bg-sky-50 font-semibold"
-                    : "text-slate-700 hover:text-slate-900 hover:bg-slate-100/80"
+                  `px-3 py-2 text-sm transition-colors border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f2137] ${isActive
+                    ? "text-[#0f2137] border-[#0f2137] font-semibold"
+                    : "text-[#4b5563] border-transparent hover:text-[#111827] font-medium"
                   }`
                 }
               >
@@ -155,7 +155,7 @@ export const Navbar: React.FC = () => {
           <div className="hidden lg:flex items-center gap-3">
             <Link to="/request-quote">
               <Button
-                variant="accent"
+                variant="editorial"
                 size="md"
                 rightIcon={<ChevronRight className="w-4 h-4" />}
               >
@@ -167,7 +167,7 @@ export const Navbar: React.FC = () => {
           {/* Mobile Hamburger Button */}
           <div className="flex xl:hidden items-center gap-2">
             <Link to="/request-quote" className="sm:hidden">
-              <Button variant="accent" size="sm">
+              <Button variant="editorial" size="sm">
                 Quote
               </Button>
             </Link>
@@ -176,7 +176,7 @@ export const Navbar: React.FC = () => {
               ref={menuButtonRef}
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 transition-colors"
+              className="p-2.5 rounded-[4px] text-[#4b5563] hover:text-[#111827] hover:bg-[#f7f8fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f2137] transition-colors"
               aria-controls="mobile-nav"
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -196,12 +196,12 @@ export const Navbar: React.FC = () => {
         <div
           ref={mobileMenuRef}
           id="mobile-nav"
-          className="xl:hidden fixed inset-x-0 top-[113px] sm:top-[116px] bottom-0 bg-slate-900/60 backdrop-blur-sm z-40 transition-opacity"
+          className="xl:hidden fixed inset-x-0 top-[113px] sm:top-[116px] bottom-0 bg-[#111827]/50 z-40 transition-opacity"
           onClick={(e) => {
             if (e.target === e.currentTarget) setMobileMenuOpen(false);
           }}
         >
-          <div className="bg-white border-b border-slate-200 shadow-xl max-h-[calc(100vh-120px)] overflow-y-auto px-4 py-6 sm:px-6">
+          <div className="bg-white border-b border-[#d8dee6] max-h-[calc(100vh-120px)] overflow-y-auto px-4 py-6 sm:px-6">
             <nav aria-label="Mobile Navigation" className="space-y-1">
               {NAV_ITEMS.map((item) => (
                 <NavLink
@@ -211,38 +211,38 @@ export const Navbar: React.FC = () => {
                   aria-current={location.pathname === item.path ? "page" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium transition-colors ${isActive
-                      ? "text-sky-700 bg-sky-50 font-semibold border-l-4 border-sky-600"
-                      : "text-slate-800 hover:bg-slate-50"
+                    `flex items-center justify-between px-4 py-3 rounded-[4px] text-base transition-colors ${isActive
+                      ? "text-[#0f2137] bg-[#f7f8fa] font-semibold border-l-4 border-[#0f2137]"
+                      : "text-[#111827] font-medium hover:bg-[#f7f8fa]"
                     }`
                   }
                 >
                   <span>{item.name}</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                  <ChevronRight className="w-4 h-4 text-[#6b7280]" aria-hidden="true" />
                 </NavLink>
               ))}
             </nav>
 
-            <div className="mt-6 pt-6 border-t border-slate-200 space-y-3">
+            <div className="mt-6 pt-6 border-t border-[#d8dee6] space-y-3">
               <Link
                 to="/request-quote"
                 onClick={() => setMobileMenuOpen(false)}
                 className="block"
               >
-                <Button variant="accent" size="lg" fullWidth>
-                  Request a Custom Quote
+                <Button variant="editorial" size="lg" fullWidth>
+                  Request a Quote
                 </Button>
               </Link>
 
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-2">
-                <div className="font-semibold text-slate-800">Direct Engineering Hotline:</div>
-                <div className="flex items-center gap-2 text-slate-700">
-                  <Phone className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                  <span>+91 (0) 44 2498 0000</span>
+              <div className="bg-[#f7f8fa] p-4 rounded-[4px] border border-[#d8dee6] text-xs text-[#4b5563] space-y-2">
+                <div className="font-semibold text-[#111827]">Direct Engineering Hotline:</div>
+                <div className="flex items-center gap-2 text-[#111827]">
+                  <Phone className="w-4 h-4 text-[#0f2137] flex-shrink-0" />
+                  <span>+91 93412 52590</span>
                 </div>
-                <div className="flex items-center gap-2 text-slate-700">
-                  <Mail className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                  <span>info@genesispower.in</span>
+                <div className="flex items-center gap-2 text-[#111827]">
+                  <Mail className="w-4 h-4 text-[#0f2137] flex-shrink-0" />
+                  <span>genesisupsinfo@gmail.com</span>
                 </div>
               </div>
             </div>

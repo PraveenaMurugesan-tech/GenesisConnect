@@ -7,6 +7,17 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Editorial Corporate Palette (Single Primary + Neutrals)
+        brand: {
+          DEFAULT: "#0f2137",
+          hover: "#091524",
+          surface: "#f7f8fa",
+          muted: "#eef1f5",
+          border: "#d8dee6",
+          ink: "#111827",
+          slate: "#4b5563",
+          steel: "#6b7280",
+        },
         genesis: {
           // Primary: Deep Navy / Dark Blue
           navy: {
@@ -16,7 +27,7 @@ export default {
             light: "#1e3553",
             subtle: "#eef2f6",
           },
-          // Secondary: Technical / Professional Blue
+          // Secondary: Technical / Professional Blue (retained for admin compatibility)
           blue: {
             DEFAULT: "#0284c7",
             dark: "#0369a1",
@@ -26,7 +37,7 @@ export default {
             600: "#0284c7",
             700: "#0369a1",
           },
-          // Accent: Industrial Amber / Warm Gold
+          // Accent: Industrial Amber / Warm Gold (retained for admin compatibility)
           accent: {
             DEFAULT: "#d97706",
             hover: "#b45309",
@@ -34,22 +45,22 @@ export default {
             amber: "#f59e0b",
           },
           // Neutrals & Surfaces
-          bg: "#f8fafc",
+          bg: "#f7f8fa",
           surface: {
             DEFAULT: "#ffffff",
-            subtle: "#f8fafc",
-            alt: "#f1f5f9",
+            subtle: "#f7f8fa",
+            alt: "#eef1f5",
           },
           border: {
-            DEFAULT: "#e2e8f0",
+            DEFAULT: "#d8dee6",
             dark: "#cbd5e1",
-            subtle: "#f1f5f9",
+            subtle: "#eef1f5",
           },
           text: {
-            primary: "#0f172a",
-            secondary: "#334155",
-            muted: "#64748b",
-            subtle: "#94a3b8",
+            primary: "#111827",
+            secondary: "#4b5563",
+            muted: "#6b7280",
+            subtle: "#9ca3af",
             inverse: "#ffffff",
           },
           // Status
@@ -66,9 +77,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
-        heading: ["Outfit", "Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+        sans: ["IBM Plex Sans", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        heading: ["IBM Plex Sans", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        mono: ["SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
       },
       boxShadow: {
         industrial: "0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04)",

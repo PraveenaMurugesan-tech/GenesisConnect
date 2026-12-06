@@ -7,11 +7,7 @@ import {
   Clock,
   Send,
   CheckCircle2,
-  Headphones,
-  ShieldCheck,
   ChevronRight,
-  Building2,
-  HelpCircle,
   AlertCircle,
   X,
 } from "lucide-react";
@@ -20,7 +16,6 @@ import { SectionHeader } from "../components/common/SectionHeader";
 import { Input } from "../components/ui/Input";
 import { Textarea } from "../components/ui/Textarea";
 import { Button } from "../components/ui/Button";
-import { Card, CardContent } from "../components/ui/Card";
 import { COMPANY_INFO } from "../data/company";
 import { apiClient } from "../services/api";
 import { submitContactMessage } from "../services/enquiryService";
@@ -174,7 +169,6 @@ export const ContactPage: React.FC = () => {
         referenceId: refId,
       });
 
-      // Clear the form fields upon successful HTTP 201 creation
       setFormData({
         name: "",
         company: "",
@@ -194,7 +188,6 @@ export const ContactPage: React.FC = () => {
         if (typeof detail === "string") {
           errorMsg = detail;
         } else if (Array.isArray(detail)) {
-          // Parse Pydantic validation error objects
           const fieldErrors: ContactFormErrors = {};
           const messages: string[] = [];
 
@@ -241,71 +234,69 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="py-10 sm:py-14 space-y-12">
-      <Container size="lg">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link to="/" className="hover:text-slate-900 transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-slate-800 font-semibold">Contact Us</span>
-        </nav>
+    <div className="bg-white">
+      {/* Page Header */}
+      <section className="py-12 sm:py-16 bg-[#f7f8fa] border-b border-[#d8dee6]">
+        <Container size="lg">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#6b7280] mb-6">
+            <Link to="/" className="hover:text-[#111827] transition-colors">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-[#6b7280]" aria-hidden="true" />
+            <span className="text-[#111827] font-semibold">Contact Us</span>
+          </nav>
 
-        {/* Section Header */}
-        <SectionHeader
-          badge="Communications"
-          title="Contact Genesis Power Equipments"
-          subtitle="Get in touch with our application engineers, technical support desk, or corporate headquarters in Chennai."
-          className="mb-8"
-        />
+          <SectionHeader
+            badge="Communications"
+            title="Contact Genesis Power Equipments"
+            subtitle="Reach our application engineers, technical support desk, or corporate headquarters in Bengaluru."
+            className="mb-0"
+          />
+        </Container>
+      </section>
 
-        {/* Direct Response Guarantee Notice */}
-        <div className="p-4 rounded-xl bg-sky-50 border border-sky-200 flex items-start gap-3 text-xs text-sky-900 mb-8">
-          <ShieldCheck className="w-5 h-5 text-sky-700 flex-shrink-0 mt-0.5" />
-          <div>
-            <span className="font-bold">Direct Response Guarantee:</span>
-            {" "}All inquiries submitted here are routed directly to our application engineering and corporate support desks in Chennai with rapid turnaround.
+      {/* Main Contact Directory & Form */}
+      <section className="py-12 sm:py-16">
+        <Container size="lg" className="space-y-8">
+          <div className="p-4 rounded-[4px] bg-[#f7f8fa] border border-[#d8dee6] text-xs sm:text-sm text-[#4b5563]">
+            <strong className="text-[#111827]">Direct Engineering Routing:</strong>{" "}
+            Inquiries submitted here are routed directly to our application engineering and support desks in Bengaluru.
           </div>
-        </div>
 
-        {serverError && (
-          <div
-            role="alert"
-            className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between mb-6 shadow-xs"
-          >
-            <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
-              <span>{serverError}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setServerError(null)}
-              className="text-rose-600 hover:text-rose-800 p-1"
-              aria-label="Dismiss error notification"
+          {serverError && (
+            <div
+              role="alert"
+              className="p-4 rounded-[4px] bg-[#fef2f2] border border-[#b91c1c]/30 text-[#b91c1c] text-xs flex items-center justify-between"
             >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        )}
+              <div className="flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <span>{serverError}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setServerError(null)}
+                className="p-1 hover:opacity-80"
+                aria-label="Dismiss error notification"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Column: Corporate Directory Cards */}
-          <div className="lg:col-span-5 space-y-6">
-            <Card className="shadow-industrial">
-              <CardContent className="p-6 sm:p-8 space-y-6">
-                <div className="space-y-1 border-b border-slate-100 pb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-amber-600 block">
-                    Corporate Headquarters
-                  </span>
-                  <h3 className="font-heading text-lg font-bold text-slate-900">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            {/* Left Column: Corporate Directory */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="bg-[#f7f8fa] rounded-[4px] border border-[#d8dee6] p-6 sm:p-8 space-y-6">
+                <div className="space-y-1 border-b border-[#d8dee6] pb-4">
+                  <span className="editorial-eyebrow block">Corporate Headquarters</span>
+                  <h2 className="font-heading text-lg font-semibold text-[#111827]">
                     {liveContact?.company_name || COMPANY_INFO.legalName}
-                  </h3>
+                  </h2>
                 </div>
 
-                <div className="space-y-5 text-sm text-slate-600">
-                  <div className="flex items-start gap-3.5">
-                    <MapPin className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                <div className="space-y-5 text-sm text-[#4b5563]">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 text-[#0f2137] flex-shrink-0 mt-1" aria-hidden="true" />
                     <div>
-                      <div className="font-semibold text-slate-900">Office &amp; Engineering Works</div>
+                      <div className="font-semibold text-[#111827]">Registered Office</div>
                       <div>{liveContact?.address_line1 || COMPANY_INFO.contact.address.line1}</div>
                       <div>
                         {liveContact
@@ -315,161 +306,147 @@ export const ContactPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5">
-                    <Phone className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-3">
+                    <Phone className="w-4 h-4 text-[#0f2137] flex-shrink-0 mt-1" aria-hidden="true" />
                     <div>
-                      <div className="font-semibold text-slate-900">General Board Line</div>
+                      <div className="font-semibold text-[#111827]">Telephone &amp; Technical Support</div>
                       <a
                         href={`tel:${liveContact?.phone_board || COMPANY_INFO.contact.phones.boardRaw}`}
-                        className="text-sky-700 hover:underline font-mono text-xs sm:text-sm"
+                        className="text-[#0f2137] hover:underline font-mono text-xs sm:text-sm block"
                       >
                         {liveContact?.phone_board || COMPANY_INFO.contact.phones.board}
                       </a>
+                      {liveContact?.phone_hotline &&
+                        liveContact.phone_hotline !== liveContact.phone_board && (
+                          <a
+                            href={`tel:${liveContact.phone_hotline}`}
+                            className="text-[#4b5563] hover:underline font-mono text-xs block mt-0.5"
+                          >
+                            Hotline: {liveContact.phone_hotline}
+                          </a>
+                        )}
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5">
-                    <Headphones className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-4 h-4 text-[#0f2137] flex-shrink-0 mt-1" aria-hidden="true" />
                     <div>
-                      <div className="font-semibold text-slate-900">24/7 Breakdown &amp; AMC Technical Hotline</div>
+                      <div className="font-semibold text-[#111827]">Email</div>
                       <a
-                        href={`tel:${liveContact?.phone_hotline || COMPANY_INFO.contact.phones.hotlineRaw}`}
-                        className="text-emerald-700 hover:underline font-mono text-xs sm:text-sm font-semibold"
+                        href={`mailto:${liveContact?.email_general || COMPANY_INFO.contact.emails.general}`}
+                        className="text-[#0f2137] hover:underline block"
                       >
-                        {liveContact?.phone_hotline || COMPANY_INFO.contact.phones.hotline}
+                        {liveContact?.email_general || COMPANY_INFO.contact.emails.general}
                       </a>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5">
-                    <Mail className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-3 pt-4 border-t border-[#d8dee6]">
+                    <Clock className="w-4 h-4 text-[#6b7280] flex-shrink-0 mt-1" aria-hidden="true" />
                     <div>
-                      <div className="font-semibold text-slate-900">Official Electronic Mail</div>
-                      <div>
-                        <a
-                          href={`mailto:${liveContact?.email_general || COMPANY_INFO.contact.emails.general}`}
-                          className="text-sky-700 hover:underline block"
-                        >
-                          {liveContact?.email_general || COMPANY_INFO.contact.emails.general}
-                        </a>
-                        <a
-                          href={`mailto:${liveContact?.email_sales || COMPANY_INFO.contact.emails.sales}`}
-                          className="text-slate-500 hover:underline text-xs block mt-0.5"
-                        >
-                          Commercial: {liveContact?.email_sales || COMPANY_INFO.contact.emails.sales}
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5 pt-2 border-t border-slate-100">
-                    <Clock className="w-5 h-5 text-slate-400 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-semibold text-slate-900">Operating Hours</div>
+                      <div className="font-semibold text-[#111827]">Operating Hours</div>
                       <div>{liveContact?.office_hours || COMPANY_INFO.contact.workingHours.office}</div>
-                      <div className="text-xs text-slate-500 mt-0.5">
+                      <div className="text-xs text-[#6b7280] mt-0.5">
                         {liveContact?.support_hours || COMPANY_INFO.contact.workingHours.technicalSupport}
                       </div>
                     </div>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-
-            {/* Quick Action Reference Card */}
-            <div className="p-6 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-4">
-              <h4 className="font-heading text-base font-bold text-white flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-amber-400" />
-                Direct Procurement Consultation
-              </h4>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                If you already have equipment specifications or a single-line diagram, you can also submit directly via our dedicated forms:
-              </p>
-              <div className="flex flex-col gap-2 pt-1">
-                <Link
-                  to="/request-quote"
-                  className="inline-flex items-center justify-between px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-amber-400 transition-colors"
-                >
-                  <span>Request an Equipment Quotation</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  to="/customized-requirement"
-                  className="inline-flex items-center justify-between px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-sky-400 transition-colors"
-                >
-                  <span>Custom Engineering Requirement</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
               </div>
-            </div>
-          </div>
 
-          {/* Right Column: Contact Message Form */}
-          <div className="lg:col-span-7">
-            {submitted && submittedData ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center shadow-industrial space-y-6">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto">
-                  <CheckCircle2 className="w-8 h-8" />
-                </div>
-
-                <div className="space-y-2">
-                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                    Inquiry Message Transmitted
-                  </h2>
-                  <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                    Thank you. Your message has been received by <strong>Genesis Power Equipments Pvt. Ltd.</strong>
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 max-w-md mx-auto text-left space-y-2.5 text-xs text-slate-700">
-                  <div className="flex justify-between border-b border-slate-200 pb-2">
-                    <span className="text-slate-500">Inquiry ID:</span>
-                    <span className="font-mono font-bold text-slate-900">{submittedData.referenceId}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-slate-200 pb-2">
-                    <span className="text-slate-500">Sender Name:</span>
-                    <span className="font-semibold text-slate-800">{submittedData.name}</span>
-                  </div>
-                  {submittedData.company && (
-                    <div className="flex justify-between border-b border-slate-200 pb-2">
-                      <span className="text-slate-500">Company:</span>
-                      <span className="font-medium text-slate-800">{submittedData.company}</span>
-                    </div>
-                  )}
-                  <div className="flex justify-between border-b border-slate-200 pb-2">
-                    <span className="text-slate-500">Subject:</span>
-                    <span className="font-medium text-slate-800">{submittedData.subject}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Email:</span>
-                    <span className="font-mono text-slate-800">{submittedData.email}</span>
-                  </div>
-                </div>
-
-                <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  A Genesis application engineer will review your inquiry and reply promptly.
+              {/* Direct Procurement Links */}
+              <div className="p-6 rounded-[4px] bg-[#0f2137] text-white space-y-4">
+                <h3 className="font-heading text-base font-semibold text-white">
+                  Direct Procurement Consultation
+                </h3>
+                <p className="text-xs text-white/75 leading-relaxed">
+                  If you already have equipment specifications or a single-line diagram, submit directly via our dedicated forms:
                 </p>
-
-                <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
-                  <Button variant="outline" size="md" onClick={handleReset}>
-                    Send Another Message
-                  </Button>
-                  <Link to="/">
-                    <Button variant="accent" size="md">
-                      Return to Home
-                    </Button>
+                <div className="flex flex-col gap-2 pt-1">
+                  <Link
+                    to="/request-quote"
+                    className="inline-flex items-center justify-between px-3.5 py-2.5 rounded-[4px] bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors"
+                  >
+                    <span>Request an Equipment Quotation</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    to="/customized-requirement"
+                    className="inline-flex items-center justify-between px-3.5 py-2.5 rounded-[4px] bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors"
+                  >
+                    <span>Custom Engineering Requirement</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
-            ) : (
-              <Card className="shadow-industrial-lg">
-                <CardContent className="p-6 sm:p-10">
+            </div>
+
+            {/* Right Column: Contact Message Form */}
+            <div className="lg:col-span-7">
+              {submitted && submittedData ? (
+                <div className="bg-white rounded-[4px] border border-[#d8dee6] p-8 sm:p-12 text-center space-y-6">
+                  <div className="w-14 h-14 rounded-[4px] bg-[#f0fdf4] border border-[#15803d]/30 flex items-center justify-center text-[#15803d] mx-auto">
+                    <CheckCircle2 className="w-7 h-7" />
+                  </div>
+
+                  <div className="space-y-2">
+                    <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#111827] tracking-tight">
+                      Inquiry Message Transmitted
+                    </h2>
+                    <p className="text-sm text-[#4b5563] max-w-md mx-auto leading-relaxed">
+                      Thank you. Your message has been received by{" "}
+                      <strong className="text-[#111827]">Genesis Power Equipments Pvt. Ltd.</strong>
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-[4px] bg-[#f7f8fa] border border-[#d8dee6] max-w-md mx-auto text-left space-y-2.5 text-xs text-[#4b5563]">
+                    <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                      <span>Inquiry ID:</span>
+                      <span className="font-mono font-semibold text-[#111827]">{submittedData.referenceId}</span>
+                    </div>
+                    <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                      <span>Sender Name:</span>
+                      <span className="font-semibold text-[#111827]">{submittedData.name}</span>
+                    </div>
+                    {submittedData.company && (
+                      <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                        <span>Company:</span>
+                        <span className="font-medium text-[#111827]">{submittedData.company}</span>
+                      </div>
+                    )}
+                    <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                      <span>Subject:</span>
+                      <span className="font-medium text-[#111827]">{submittedData.subject}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Email:</span>
+                      <span className="font-mono text-[#111827]">{submittedData.email}</span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-[#6b7280] max-w-sm mx-auto">
+                    A Genesis application engineer will review your inquiry and reply promptly.
+                  </p>
+
+                  <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+                    <Button variant="editorialOutline" size="md" onClick={handleReset}>
+                      Send Another Message
+                    </Button>
+                    <Link to="/">
+                      <Button variant="editorial" size="md">
+                        Return to Home
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <div className="bg-white rounded-[4px] border border-[#d8dee6] p-6 sm:p-10">
                   <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-                    <div className="space-y-1 border-b border-slate-100 pb-4">
-                      <h3 className="font-heading text-lg font-bold text-slate-900">
+                    <div className="space-y-1 border-b border-[#eef1f5] pb-4">
+                      <h2 className="font-heading text-lg font-semibold text-[#111827]">
                         Send Direct Message to Engineering Team
-                      </h3>
-                      <p className="text-xs text-slate-500">
+                      </h2>
+                      <p className="text-xs text-[#6b7280]">
                         Fill out the details below and an application engineer will reply promptly.
                       </p>
                     </div>
@@ -477,16 +454,16 @@ export const ContactPage: React.FC = () => {
                     {serverError && (
                       <div
                         role="alert"
-                        className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between shadow-xs"
+                        className="p-3.5 rounded-[4px] bg-[#fef2f2] border border-[#b91c1c]/30 text-[#b91c1c] text-xs flex items-center justify-between"
                       >
                         <div className="flex items-center gap-2">
-                          <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+                          <AlertCircle className="w-4 h-4 flex-shrink-0" />
                           <span>{serverError}</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => setServerError(null)}
-                          className="text-rose-600 hover:text-rose-800 p-1"
+                          className="p-1"
                           aria-label="Dismiss error"
                         >
                           <X className="w-3.5 h-3.5" />
@@ -528,7 +505,7 @@ export const ContactPage: React.FC = () => {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="ramesh@company.com"
-                        leftIcon={<Mail className="w-4 h-4 text-slate-400" />}
+                        leftIcon={<Mail className="w-4 h-4 text-[#6b7280]" />}
                         error={errors.email}
                         required
                         disabled={isSubmitting}
@@ -542,7 +519,7 @@ export const ContactPage: React.FC = () => {
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="+91 98400 00000"
-                        leftIcon={<Phone className="w-4 h-4 text-slate-400" />}
+                        leftIcon={<Phone className="w-4 h-4 text-[#6b7280]" />}
                         error={errors.phone}
                         required
                         disabled={isSubmitting}
@@ -574,31 +551,30 @@ export const ContactPage: React.FC = () => {
                       disabled={isSubmitting}
                     />
 
-                    <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
-                      <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                        <HelpCircle className="w-4 h-4 text-slate-400 flex-shrink-0" />
-                        <span>All inquiries reviewed by Genesis engineering team</span>
-                      </div>
+                    <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#eef1f5]">
+                      <span className="text-xs text-[#6b7280]">
+                        All inquiries reviewed by Genesis engineering team.
+                      </span>
 
                       <Button
                         type="submit"
-                        variant="primary"
+                        variant="editorial"
                         size="lg"
                         isLoading={isSubmitting}
                         disabled={isSubmitting}
                         leftIcon={<Send className="w-4 h-4" />}
-                        className="w-full sm:w-auto font-semibold shadow-md"
+                        className="w-full sm:w-auto"
                       >
                         {isSubmitting ? "Transmitting Message..." : "Transmit Message"}
                       </Button>
                     </div>
                   </form>
-                </CardContent>
-              </Card>
-            )}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </section>
     </div>
   );
 };

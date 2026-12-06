@@ -7,7 +7,9 @@ export type ButtonVariant =
   | "secondary"
   | "outline"
   | "ghost"
-  | "danger";
+  | "danger"
+  | "editorial"
+  | "editorialOutline";
 
 export type ButtonSize = "sm" | "md" | "lg";
 
@@ -52,6 +54,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         "bg-transparent text-slate-700 hover:bg-slate-100 active:bg-slate-200 border border-transparent",
       danger:
         "bg-rose-600 text-white hover:bg-rose-500 active:bg-rose-700 shadow-sm border border-rose-600",
+      editorial:
+        "bg-[#0f2137] text-white hover:bg-[#091524] active:bg-[#060d19] border border-[#0f2137] font-semibold rounded-[4px]",
+      editorialOutline:
+        "bg-white text-[#0f2137] border border-[#d8dee6] hover:bg-[#f7f8fa] hover:border-[#0f2137] active:bg-[#eef1f5] font-medium rounded-[4px]",
     };
 
     const sizeClasses: Record<ButtonSize, string> = {

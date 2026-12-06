@@ -23,6 +23,7 @@ from app.models.enquiry import (
 from app.repositories.product_repository import ProductRepository
 from app.services.product_service import ProductService
 from app.services.content_service import ContentService
+from app.services.storage import storage_service, StorageError
 from app.schemas.admin import AdminDashboardResponse, EnquiryMetricsSchema
 from app.schemas.auth import UserResponse
 from app.schemas.product import ProductResponse, ProductCreate, ProductUpdate
@@ -634,15 +635,20 @@ def admin_list_quote_requests(
     if product_id:
         query = query.filter(QuoteRequest.product_id == product_id)
     if search and search.strip():
-        term = f"%{search.strip()}%"
-        query = query.filter(
-            or_(
-                QuoteRequest.customer_name.ilike(term),
-                QuoteRequest.email.ilike(term),
-                QuoteRequest.company_name.ilike(term),
-                QuoteRequest.product_name.ilike(term),
-            )
-        )
+        raw_term = search.strip()
+        term = f"%{raw_term}%"
+        filters = [
+            QuoteRequest.customer_name.ilike(term),
+            QuoteRequest.email.ilike(term),
+            QuoteRequest.company_name.ilike(term),
+            QuoteRequest.product_name.ilike(term),
+        ]
+        cleaned_ref = raw_term.upper().replace("GEN-QT-", "").replace("GEN-QUO-", "").strip().lstrip("0")
+        if cleaned_ref.isdigit():
+            filters.append(QuoteRequest.id == int(cleaned_ref))
+        elif raw_term.strip() == "0":
+            filters.append(QuoteRequest.id == 0)
+        query = query.filter(or_(*filters))
     return query.order_by(QuoteRequest.created_at.desc()).offset(skip).limit(limit).all()
 
 
@@ -707,16 +713,21 @@ def admin_list_custom_requirements(
     if status_filter:
         query = query.filter(CustomRequirement.status == status_filter)
     if search and search.strip():
-        term = f"%{search.strip()}%"
-        query = query.filter(
-            or_(
-                CustomRequirement.customer_name.ilike(term),
-                CustomRequirement.email.ilike(term),
-                CustomRequirement.company_name.ilike(term),
-                CustomRequirement.product.ilike(term),
-                CustomRequirement.capacity.ilike(term),
-            )
-        )
+        raw_term = search.strip()
+        term = f"%{raw_term}%"
+        filters = [
+            CustomRequirement.customer_name.ilike(term),
+            CustomRequirement.email.ilike(term),
+            CustomRequirement.company_name.ilike(term),
+            CustomRequirement.product.ilike(term),
+            CustomRequirement.capacity.ilike(term),
+        ]
+        cleaned_ref = raw_term.upper().replace("GEN-REQ-", "").strip().lstrip("0")
+        if cleaned_ref.isdigit():
+            filters.append(CustomRequirement.id == int(cleaned_ref))
+        elif raw_term.strip() == "0":
+            filters.append(CustomRequirement.id == 0)
+        query = query.filter(or_(*filters))
     return query.order_by(CustomRequirement.created_at.desc()).offset(skip).limit(limit).all()
 
 
@@ -762,6 +773,54 @@ def admin_update_custom_requirement_status(
     return req
 
 
+@router.get(
+    "/custom-requirements/{requirement_id}/document-url",
+    summary="Get Signed Document URL for Custom Requirement (Admin)",
+)
+def admin_get_custom_requirement_document_url(
+    requirement_id: int = Path(..., ge=1),
+    expires_in: int = Query(3600, ge=60, le=86400, description="Expiration in seconds"),
+    current_admin: User = Depends(get_current_admin),
+    db: Session = Depends(get_db),
+) -> Any:
+    """
+    Admin endpoint to generate a secure, temporary signed download URL
+    for the customer's attached technical requirement specification.
+    """
+    req = db.query(CustomRequirement).filter(CustomRequirement.id == requirement_id).first()
+    if not req:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Custom requirement with ID {requirement_id} not found",
+        )
+
+    if not req.document_url:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No technical document was attached to this custom requirement.",
+        )
+
+    try:
+        signed_url = storage_service.get_enquiry_document_signed_url(
+            storage_key=req.document_url,
+            expires_in=expires_in,
+        )
+    except StorageError as e:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The attached document could not be retrieved from private storage: {str(e)}",
+        )
+
+    return {
+        "status": "success",
+        "requirement_id": req.id,
+        "storage_key": req.document_url,
+        "document_name": req.document_name or "requirement.pdf",
+        "signed_url": signed_url,
+        "expires_in_seconds": expires_in,
+    }
+
+
 # --- 3. Contact Messages ---
 
 @router.get(
@@ -781,15 +840,20 @@ def admin_list_contact_messages(
     if status_filter:
         query = query.filter(ContactMessage.status == status_filter)
     if search and search.strip():
-        term = f"%{search.strip()}%"
-        query = query.filter(
-            or_(
-                ContactMessage.name.ilike(term),
-                ContactMessage.email.ilike(term),
-                ContactMessage.company_name.ilike(term),
-                ContactMessage.subject.ilike(term),
-            )
-        )
+        raw_term = search.strip()
+        term = f"%{raw_term}%"
+        filters = [
+            ContactMessage.name.ilike(term),
+            ContactMessage.email.ilike(term),
+            ContactMessage.company_name.ilike(term),
+            ContactMessage.subject.ilike(term),
+        ]
+        cleaned_ref = raw_term.upper().replace("GEN-MSG-", "").strip().lstrip("0")
+        if cleaned_ref.isdigit():
+            filters.append(ContactMessage.id == int(cleaned_ref))
+        elif raw_term.strip() == "0":
+            filters.append(ContactMessage.id == 0)
+        query = query.filter(or_(*filters))
     return query.order_by(ContactMessage.created_at.desc()).offset(skip).limit(limit).all()
 
 

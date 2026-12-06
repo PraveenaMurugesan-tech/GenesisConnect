@@ -78,15 +78,20 @@ def get_contact_messages(
         query = query.filter(ContactMessage.status == status_filter)
 
     if search and search.strip():
-        term = f"%{search.strip()}%"
-        query = query.filter(
-            or_(
-                ContactMessage.name.ilike(term),
-                ContactMessage.email.ilike(term),
-                ContactMessage.company_name.ilike(term),
-                ContactMessage.subject.ilike(term),
-            )
-        )
+        raw_term = search.strip()
+        term = f"%{raw_term}%"
+        filters = [
+            ContactMessage.name.ilike(term),
+            ContactMessage.email.ilike(term),
+            ContactMessage.company_name.ilike(term),
+            ContactMessage.subject.ilike(term),
+        ]
+        cleaned_ref = raw_term.upper().replace("GEN-MSG-", "").strip().lstrip("0")
+        if cleaned_ref.isdigit():
+            filters.append(ContactMessage.id == int(cleaned_ref))
+        elif raw_term.strip() == "0":
+            filters.append(ContactMessage.id == 0)
+        query = query.filter(or_(*filters))
 
     return query.order_by(ContactMessage.created_at.desc()).offset(skip).limit(limit).all()
 

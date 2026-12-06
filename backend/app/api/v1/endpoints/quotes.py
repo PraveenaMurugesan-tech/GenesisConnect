@@ -99,15 +99,20 @@ def get_quote_requests(
         query = query.filter(QuoteRequest.product_id == product_id)
 
     if search and search.strip():
-        term = f"%{search.strip()}%"
-        query = query.filter(
-            or_(
-                QuoteRequest.customer_name.ilike(term),
-                QuoteRequest.email.ilike(term),
-                QuoteRequest.company_name.ilike(term),
-                QuoteRequest.product_name.ilike(term),
-            )
-        )
+        raw_term = search.strip()
+        term = f"%{raw_term}%"
+        filters = [
+            QuoteRequest.customer_name.ilike(term),
+            QuoteRequest.email.ilike(term),
+            QuoteRequest.company_name.ilike(term),
+            QuoteRequest.product_name.ilike(term),
+        ]
+        cleaned_ref = raw_term.upper().replace("GEN-QT-", "").replace("GEN-QUO-", "").strip().lstrip("0")
+        if cleaned_ref.isdigit():
+            filters.append(QuoteRequest.id == int(cleaned_ref))
+        elif raw_term.strip() == "0":
+            filters.append(QuoteRequest.id == 0)
+        query = query.filter(or_(*filters))
 
     return query.order_by(QuoteRequest.created_at.desc()).offset(skip).limit(limit).all()
 

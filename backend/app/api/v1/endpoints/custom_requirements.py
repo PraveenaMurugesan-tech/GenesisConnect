@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_db, get_current_admin
 from app.models.enquiry import CustomRequirement, RequirementStatus
 from app.models.user import User
-from app.services.storage import storage_service
+from app.services.storage import storage_service, StorageError
 from app.services.email import email_service
 from app.schemas.enquiry import (
     CustomRequirementCreate,
@@ -85,16 +85,21 @@ def get_custom_requirements(
         query = query.filter(CustomRequirement.status == status_filter)
 
     if search and search.strip():
-        term = f"%{search.strip()}%"
-        query = query.filter(
-            or_(
-                CustomRequirement.customer_name.ilike(term),
-                CustomRequirement.email.ilike(term),
-                CustomRequirement.company_name.ilike(term),
-                CustomRequirement.product.ilike(term),
-                CustomRequirement.capacity.ilike(term),
-            )
-        )
+        raw_term = search.strip()
+        term = f"%{raw_term}%"
+        filters = [
+            CustomRequirement.customer_name.ilike(term),
+            CustomRequirement.email.ilike(term),
+            CustomRequirement.company_name.ilike(term),
+            CustomRequirement.product.ilike(term),
+            CustomRequirement.capacity.ilike(term),
+        ]
+        cleaned_ref = raw_term.upper().replace("GEN-REQ-", "").strip().lstrip("0")
+        if cleaned_ref.isdigit():
+            filters.append(CustomRequirement.id == int(cleaned_ref))
+        elif raw_term.strip() == "0":
+            filters.append(CustomRequirement.id == 0)
+        query = query.filter(or_(*filters))
 
     return query.order_by(CustomRequirement.created_at.desc()).offset(skip).limit(limit).all()
 
@@ -159,10 +164,16 @@ def get_custom_requirement_document_url(
             detail="No technical document was attached to this custom requirement.",
         )
 
-    signed_url = storage_service.get_enquiry_document_signed_url(
-        storage_key=req.document_url,
-        expires_in=expires_in,
-    )
+    try:
+        signed_url = storage_service.get_enquiry_document_signed_url(
+            storage_key=req.document_url,
+            expires_in=expires_in,
+        )
+    except StorageError as e:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The attached document could not be retrieved from private storage: {str(e)}",
+        )
 
     return {
         "status": "success",

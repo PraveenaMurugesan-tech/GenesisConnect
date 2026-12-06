@@ -54,9 +54,7 @@ export const ADMIN_MENU_ITEMS: MenuItem[] = [
     name: "Enquiries",
     path: "/admin/enquiries",
     icon: Inbox,
-    isFunctional: false,
-    badge: "Phase 7",
-    phaseInfo: "Customer enquiries & requirement workflow scheduled for Phase 7",
+    isFunctional: true,
   },
   {
     name: "Homepage Content",

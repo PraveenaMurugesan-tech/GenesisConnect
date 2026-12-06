@@ -58,17 +58,17 @@ export const ProductDetailPage: React.FC = () => {
   // Loading skeleton state
   if (isLoading) {
     return (
-      <div className="py-10 sm:py-14 space-y-10">
+      <div className="py-10 sm:py-14 bg-white">
         <Container size="lg">
-          <div className="h-4 bg-slate-200 rounded w-48 mb-6 animate-pulse" />
+          <div className="h-4 bg-[#eef1f5] w-48 mb-6 animate-pulse" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-8 space-y-6">
-              <div className="h-64 bg-slate-200 rounded-2xl animate-pulse" />
-              <div className="h-48 bg-slate-200 rounded-2xl animate-pulse" />
-              <div className="h-48 bg-slate-200 rounded-2xl animate-pulse" />
+              <div className="h-64 bg-[#eef1f5] rounded-[4px] animate-pulse" />
+              <div className="h-48 bg-[#eef1f5] rounded-[4px] animate-pulse" />
+              <div className="h-48 bg-[#eef1f5] rounded-[4px] animate-pulse" />
             </div>
             <div className="lg:col-span-4">
-              <div className="h-96 bg-slate-200 rounded-2xl animate-pulse" />
+              <div className="h-96 bg-[#eef1f5] rounded-[4px] animate-pulse" />
             </div>
           </div>
         </Container>
@@ -79,25 +79,25 @@ export const ProductDetailPage: React.FC = () => {
   // Network / server error state
   if (error) {
     return (
-      <div className="py-16 sm:py-24">
+      <div className="py-16 sm:py-24 bg-white">
         <Container size="md">
-          <div className="bg-white rounded-2xl border border-rose-200 p-8 sm:p-12 text-center shadow-industrial space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 mx-auto">
-              <AlertCircle className="w-8 h-8" />
+          <div className="bg-white rounded-[4px] border border-[#b91c1c]/40 p-8 sm:p-12 text-center space-y-6">
+            <div className="w-14 h-14 rounded-[4px] bg-[#fef2f2] border border-[#b91c1c]/20 flex items-center justify-center text-[#b91c1c] mx-auto">
+              <AlertCircle className="w-7 h-7" />
             </div>
 
             <div className="space-y-2">
-              <h1 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <h1 className="font-heading text-2xl sm:text-3xl font-semibold text-[#111827] tracking-tight">
                 Connection Error
               </h1>
-              <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+              <p className="text-sm text-[#4b5563] max-w-md mx-auto leading-relaxed">
                 {error}
               </p>
             </div>
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
               <Button
-                variant="accent"
+                variant="editorial"
                 size="md"
                 leftIcon={<RefreshCw className="w-4 h-4" />}
                 onClick={loadProduct}
@@ -105,7 +105,7 @@ export const ProductDetailPage: React.FC = () => {
                 Retry Request
               </Button>
               <Link to="/products">
-                <Button variant="outline" size="md" leftIcon={<ArrowLeft className="w-4 h-4" />}>
+                <Button variant="editorialOutline" size="md" leftIcon={<ArrowLeft className="w-4 h-4" />}>
                   Back to Catalog
                 </Button>
               </Link>
@@ -119,30 +119,30 @@ export const ProductDetailPage: React.FC = () => {
   // Handle invalid product or missing slug 404 state
   if (notFound || !product) {
     return (
-      <div className="py-16 sm:py-24">
+      <div className="py-16 sm:py-24 bg-white">
         <Container size="md">
-          <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center shadow-industrial space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mx-auto">
-              <AlertCircle className="w-8 h-8" />
+          <div className="bg-white rounded-[4px] border border-[#d8dee6] p-8 sm:p-12 text-center space-y-6">
+            <div className="w-14 h-14 rounded-[4px] bg-[#f7f8fa] border border-[#d8dee6] flex items-center justify-center text-[#0f2137] mx-auto">
+              <AlertCircle className="w-7 h-7" />
             </div>
 
             <div className="space-y-2">
-              <h1 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <h1 className="font-heading text-2xl sm:text-3xl font-semibold text-[#111827] tracking-tight">
                 Equipment Model Not Found
               </h1>
-              <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                The product reference <code className="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 text-xs">/products/{slug || "unknown"}</code> could not be located in the Genesis Power Equipments catalogue.
+              <p className="text-sm text-[#4b5563] max-w-md mx-auto leading-relaxed">
+                The product reference <code className="font-mono bg-[#f7f8fa] px-1.5 py-0.5 border border-[#d8dee6] text-[#111827] text-xs">/products/{slug || "unknown"}</code> could not be located in the Genesis Power Equipments catalogue.
               </p>
             </div>
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
               <Link to="/products">
-                <Button variant="accent" size="md" leftIcon={<ArrowLeft className="w-4 h-4" />}>
+                <Button variant="editorial" size="md" leftIcon={<ArrowLeft className="w-4 h-4" />}>
                   Back to Equipment Catalog
                 </Button>
               </Link>
               <Link to="/customized-requirement">
-                <Button variant="outline" size="md" leftIcon={<Sliders className="w-4 h-4" />}>
+                <Button variant="editorialOutline" size="md" leftIcon={<Sliders className="w-4 h-4" />}>
                   Submit Custom Requirement
                 </Button>
               </Link>
@@ -154,15 +154,15 @@ export const ProductDetailPage: React.FC = () => {
   }
 
   return (
-    <div className="py-10 sm:py-14 space-y-10">
+    <div className="py-10 sm:py-14 bg-white">
       <Container size="lg">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link to="/" className="hover:text-slate-900 transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <Link to="/products" className="hover:text-slate-900 transition-colors">Products</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-slate-800 font-semibold truncate max-w-xs sm:max-w-md">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#6b7280] mb-8 pb-4 border-b border-[#d8dee6]">
+          <Link to="/" className="hover:text-[#111827] transition-colors">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#6b7280]" aria-hidden="true" />
+          <Link to="/products" className="hover:text-[#111827] transition-colors">Products</Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#6b7280]" aria-hidden="true" />
+          <span className="text-[#111827] font-semibold truncate max-w-xs sm:max-w-md">
             {product.name}
           </span>
         </nav>
@@ -174,7 +174,7 @@ export const ProductDetailPage: React.FC = () => {
             {/* Header, Title, Tagline & Applications */}
             <ProductSummary product={product} />
 
-            {/* Technical Visual Representation Box & Gallery */}
+            {/* Clean Equipment Photo Stage */}
             <ProductGallery product={product} />
 
             {/* Key Engineering Features */}
@@ -191,9 +191,9 @@ export const ProductDetailPage: React.FC = () => {
             />
 
             {/* Back to Products Navigation Link */}
-            <div className="pt-2">
+            <div className="pt-4 border-t border-[#d8dee6]">
               <Link to="/products">
-                <Button variant="outline" size="md" leftIcon={<ArrowLeft className="w-4 h-4" />}>
+                <Button variant="editorialOutline" size="md" leftIcon={<ArrowLeft className="w-4 h-4" />}>
                   Back to All Products
                 </Button>
               </Link>

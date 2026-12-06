@@ -525,3 +525,160 @@ def test_admin_dashboard_enquiry_metrics(client: TestClient, admin_headers: dict
     assert "new_contact_messages" in counts
     assert "total_enquiries" in counts
     assert counts["total_enquiries"] >= 0
+
+
+# ==============================================================================
+# 5. Reference Code Search & Signed Document URL Tests (Phase 7 Enhancements)
+# ==============================================================================
+
+def test_search_by_reference_code(client: TestClient, admin_headers: dict):
+    """Verify searching by exact reference codes (GEN-QT-XXXXX, GEN-REQ-XXXXX, GEN-MSG-XXXXX)."""
+    # 1. Quote Request Reference Search
+    q_res = client.post(
+        "/api/v1/quote-requests",
+        json={
+            "customer_name": "Unique Search Lead",
+            "email": "unique.lead@company.in",
+            "phone": "+91 98888 77777",
+            "message": "Testing reference code search",
+        },
+    )
+    assert q_res.status_code == 201
+    q_id = q_res.json()["id"]
+    ref_code = f"GEN-QT-{q_id:05d}"
+
+    res = client.get(f"/api/v1/admin/quote-requests?search={ref_code}", headers=admin_headers)
+    assert res.status_code == 200
+    assert any(item["id"] == q_id for item in res.json())
+
+    # 2. Custom Requirement Reference Search
+    req_res = client.post(
+        "/api/v1/custom-requirements",
+        json={
+            "customer_name": "Unique Eng Lead",
+            "email": "unique.eng@plant.in",
+            "phone": "+91 98888 66666",
+            "product": "Custom Power Solution",
+            "capacity": "250 kVA",
+        },
+    )
+    assert req_res.status_code == 201
+    req_id = req_res.json()["id"]
+    req_ref = f"GEN-REQ-{req_id:05d}"
+
+    res_req = client.get(f"/api/v1/admin/custom-requirements?search={req_ref}", headers=admin_headers)
+    assert res_req.status_code == 200
+    assert any(item["id"] == req_id for item in res_req.json())
+
+    # 3. Contact Message Reference Search
+    msg_res = client.post(
+        "/api/v1/contact-messages",
+        json={
+            "name": "Unique Message Lead",
+            "email": "unique.msg@mail.in",
+            "message": "Testing contact message reference lookup",
+        },
+    )
+    assert msg_res.status_code == 201
+    msg_id = msg_res.json()["id"]
+    msg_ref = f"GEN-MSG-{msg_id:05d}"
+
+    res_msg = client.get(f"/api/v1/admin/contact-messages?search={msg_ref}", headers=admin_headers)
+    assert res_msg.status_code == 200
+    assert any(item["id"] == msg_id for item in res_msg.json())
+
+
+def test_custom_requirement_signed_document_url_workflow(
+    client: TestClient, admin_headers: dict, monkeypatch: pytest.MonkeyPatch
+):
+    """Verify generating signed document URLs for requirements with and without attachments."""
+    from app.services.storage import storage_service
+    # Requirement without document
+    no_doc_res = client.post(
+        "/api/v1/custom-requirements",
+        json={
+            "customer_name": "No Doc Lead",
+            "email": "nodoc@factory.in",
+            "phone": "+91 97777 11111",
+            "product": "Industrial Online UPS",
+            "capacity": "80 kVA",
+        },
+    )
+    assert no_doc_res.status_code == 201
+    no_doc_id = no_doc_res.json()["id"]
+
+    # 404 when requesting signed URL for record without document
+    res_err1 = client.get(
+        f"/api/v1/custom-requirements/{no_doc_id}/document-url",
+        headers=admin_headers,
+    )
+    assert res_err1.status_code == 404
+    assert "No technical document was attached" in res_err1.json()["detail"]
+
+    # Also test admin router alias
+    res_err2 = client.get(
+        f"/api/v1/admin/custom-requirements/{no_doc_id}/document-url",
+        headers=admin_headers,
+    )
+    assert res_err2.status_code == 404
+
+    # 401 when unauthorized
+    res_unauth = client.get(f"/api/v1/custom-requirements/{no_doc_id}/document-url")
+    assert res_unauth.status_code == 401
+
+    res_unauth2 = client.get(f"/api/v1/admin/custom-requirements/{no_doc_id}/document-url")
+    assert res_unauth2.status_code == 401
+
+    # 404 for non-existent requirement ID
+    res_not_found = client.get(
+        "/api/v1/admin/custom-requirements/999999/document-url",
+        headers=admin_headers,
+    )
+    assert res_not_found.status_code == 404
+
+    # Mock storage_service.get_enquiry_document_signed_url to return a mock signed URL
+    monkeypatch.setattr(
+        storage_service,
+        "get_enquiry_document_signed_url",
+        lambda storage_key, expires_in=3600: f"https://example.supabase.co/storage/v1/sign/{storage_key}?token=mock_signed_token_123",
+    )
+
+    # Requirement WITH document attached
+    with_doc_res = client.post(
+        "/api/v1/custom-requirements",
+        json={
+            "customer_name": "Doc Lead",
+            "email": "withdoc@factory.in",
+            "phone": "+91 97777 22222",
+            "product": "Custom High-Frequency Stabilizer",
+            "capacity": "500 kVA",
+            "document_url": "custom-requirements/2026/test-spec.pdf",
+            "document_name": "Plant_Specification_2026.pdf",
+        },
+    )
+    assert with_doc_res.status_code == 201
+    with_doc_id = with_doc_res.json()["id"]
+
+    # Generate signed URL via /custom-requirements/{id}/document-url
+    url_res1 = client.get(
+        f"/api/v1/custom-requirements/{with_doc_id}/document-url",
+        headers=admin_headers,
+    )
+    assert url_res1.status_code == 200
+    data1 = url_res1.json()
+    assert data1["status"] == "success"
+    assert data1["requirement_id"] == with_doc_id
+    assert "signed_url" in data1
+    assert "mock_signed_token_123" in data1["signed_url"]
+    assert data1["document_name"] == "Plant_Specification_2026.pdf"
+
+    # Generate signed URL via /admin/custom-requirements/{id}/document-url
+    url_res2 = client.get(
+        f"/api/v1/admin/custom-requirements/{with_doc_id}/document-url",
+        headers=admin_headers,
+    )
+    assert url_res2.status_code == 200
+    data2 = url_res2.json()
+    assert data2["status"] == "success"
+    assert "signed_url" in data2
+    assert "mock_signed_token_123" in data2["signed_url"]

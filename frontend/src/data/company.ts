@@ -3,7 +3,7 @@
 // ==============================================================================
 
 export const COMPANY_INFO = {
-  legalName: "Genesis Power Equipments Pvt. Ltd.",
+  legalName: "GENESIS POWER EQUIPMENTS PRIVATE LIMITED",
   brandName: "Genesis Power Equipments",
   platformName: "GenesisConnect",
   tagline: "Industrial Power Protection & Engineering Solutions",
@@ -14,12 +14,12 @@ export const COMPANY_INFO = {
 
   contact: {
     address: {
-      line1: "35, Kempegowda Service Rd, Domlur I Stage ",
+      line1: "35, Kempegowda Service Road, Domlur I Stage",
       city: "Bengaluru",
       state: "Karnataka",
       postalCode: "560071",
       country: "India",
-      full: "Industrial Estate, Guindy, Chennai, Tamil Nadu 600032, India",
+      full: "35, Kempegowda Service Road, Domlur I Stage, Bengaluru, Karnataka 560071, India",
     },
     phones: {
       board: "+91 93412 52590",
@@ -33,7 +33,7 @@ export const COMPANY_INFO = {
       support: "genesisupsinfo@gmail.com",
     },
     workingHours: {
-      office: "Monday – Saturday: 8:30 AM – 6:30 PM",
+      office: "Monday to Saturday: 8:30 AM to 6:30 PM",
       technicalSupport: "24/7 Breakdown & Emergency Support Coverage",
     },
   },

@@ -4,6 +4,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   hover?: boolean;
   interactive?: boolean;
+  editorial?: boolean;
   className?: string;
 }
 
@@ -11,10 +12,13 @@ export const Card: React.FC<CardProps> = ({
   children,
   hover = false,
   interactive = false,
+  editorial = false,
   className = "",
   ...props
 }) => {
-  const hoverClass = interactive
+  const hoverClass = editorial
+    ? "bg-white rounded-[4px] border border-[#d8dee6] transition-colors duration-150"
+    : interactive
     ? "card-industrial-interactive"
     : hover
     ? "card-industrial-hover"

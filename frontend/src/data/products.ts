@@ -485,7 +485,7 @@ export const PRODUCTS: CatalogueProduct[] = [
   },
   {
     id: "genesis-custom-power-systems",
-    name: "Other Products — Custom & Specialized Power Systems",
+    name: "Other Products: Custom & Specialized Power Systems",
     slug: "custom-specialized-power-systems",
     category: "Other",
     tagline: "Bespoke power conditioning, custom enclosures, and tailored engineering solutions",

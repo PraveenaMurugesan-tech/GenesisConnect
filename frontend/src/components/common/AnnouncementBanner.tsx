@@ -48,16 +48,14 @@ export const AnnouncementBanner: React.FC = () => {
     <div
       role="region"
       aria-label="Corporate Announcement"
-      className="bg-gradient-to-r from-amber-600 via-amber-700 to-amber-800 text-white text-xs sm:text-sm py-2 px-4 shadow-inner relative z-50 border-b border-amber-500/30"
+      className="bg-[#0f2137] text-white text-xs sm:text-sm py-2 px-4 relative z-50 border-b border-white/15"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 overflow-hidden">
-          <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-            <Megaphone className="w-3 h-3 text-white" aria-hidden="true" />
-          </div>
+          <Megaphone className="w-3.5 h-3.5 text-white/80 shrink-0" aria-hidden="true" />
           <p className="truncate">
-            <strong className="font-bold mr-1.5">{activeAnnouncement.title}:</strong>
-            <span className="text-amber-100">{activeAnnouncement.content}</span>
+            <strong className="font-semibold mr-1.5">{activeAnnouncement.title}:</strong>
+            <span className="text-white/85">{activeAnnouncement.content}</span>
           </p>
         </div>
 
@@ -66,7 +64,7 @@ export const AnnouncementBanner: React.FC = () => {
             isInternalLink ? (
               <Link
                 to={activeAnnouncement.link_url}
-                className="inline-flex items-center gap-1 font-semibold text-white underline hover:text-amber-200 transition-colors"
+                className="inline-flex items-center gap-1 font-semibold text-white underline underline-offset-2 hover:text-white/80 transition-colors"
               >
                 <span>{activeAnnouncement.link_text || "Learn More"}</span>
               </Link>
@@ -75,7 +73,7 @@ export const AnnouncementBanner: React.FC = () => {
                 href={activeAnnouncement.link_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-white underline hover:text-amber-200 transition-colors"
+                className="inline-flex items-center gap-1 font-semibold text-white underline underline-offset-2 hover:text-white/80 transition-colors"
               >
                 <span>{activeAnnouncement.link_text || "Learn More"}</span>
                 <ExternalLink className="w-3 h-3" />
@@ -87,7 +85,7 @@ export const AnnouncementBanner: React.FC = () => {
             type="button"
             onClick={handleDismiss}
             aria-label="Dismiss banner"
-            className="p-1 rounded-full hover:bg-white/20 transition-colors cursor-pointer text-white/80 hover:text-white"
+            className="p-1 rounded-[2px] hover:bg-white/15 transition-colors cursor-pointer text-white/80 hover:text-white"
           >
             <X className="w-3.5 h-3.5" />
           </button>

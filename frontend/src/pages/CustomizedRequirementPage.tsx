@@ -1,17 +1,14 @@
 import React, { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
-  Sliders,
-  ShieldCheck,
   CheckCircle2,
   UploadCloud,
   FileText,
   X,
-  Building2,
   Mail,
   Phone,
-  Cpu,
   ChevronRight,
+  Lock,
 } from "lucide-react";
 import { Container } from "../components/common/Container";
 import { SectionHeader } from "../components/common/SectionHeader";
@@ -19,7 +16,6 @@ import { Input } from "../components/ui/Input";
 import { Select } from "../components/ui/Select";
 import { Textarea } from "../components/ui/Textarea";
 import { Button } from "../components/ui/Button";
-import { Card, CardContent } from "../components/ui/Card";
 import { submitCustomRequirement } from "../services/enquiryService";
 import { uploadEnquiryDocument } from "../services/storageService";
 
@@ -177,7 +173,6 @@ export const CustomizedRequirementPage: React.FC = () => {
     let docUrl: string | undefined = undefined;
     let docName: string | undefined = undefined;
 
-    // Securely upload technical specification document if attached
     if (selectedRawFile) {
       try {
         const uploadRes = await uploadEnquiryDocument(selectedRawFile);
@@ -237,129 +232,133 @@ export const CustomizedRequirementPage: React.FC = () => {
     });
     setErrors({});
     setSelectedFile(null);
+    setSelectedRawFile(null);
     setSubmitted(false);
     setRequirementReference("");
     setServerError(null);
   };
 
   return (
-    <div className="py-10 sm:py-14 space-y-12">
-      <Container size="md">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link to="/" className="hover:text-slate-900 transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-slate-800 font-semibold">Customized Requirement</span>
-        </nav>
+    <div className="bg-white">
+      {/* Header */}
+      <section className="py-12 sm:py-16 bg-[#f7f8fa] border-b border-[#d8dee6]">
+        <Container size="md">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#6b7280] mb-6">
+            <Link to="/" className="hover:text-[#111827] transition-colors">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-[#6b7280]" aria-hidden="true" />
+            <span className="text-[#111827] font-semibold">Customized Requirement</span>
+          </nav>
 
-        {/* Section Header */}
-        <SectionHeader
-          badge="Specialized Engineering"
-          title="Customized Power Requirement Specification"
-          subtitle="For non-standard electrical loads, specialized diagnostic imaging suites, extreme ambient temperature sites, or custom multi-unit synchronization setups."
-          className="mb-8"
-        />
+          <SectionHeader
+            badge="Specialized Engineering"
+            title="Customized Power Requirement Specification"
+            subtitle="For non-standard electrical loads, specialized diagnostic imaging suites, high ambient temperature sites, or custom multi-unit synchronization."
+            className="mb-0"
+          />
+        </Container>
+      </section>
 
-        {/* Engineering Notice */}
-        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3 text-xs text-amber-900 mb-8">
-          <ShieldCheck className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-          <div>
-            <span className="font-bold">Engineering Evaluation Scope:</span>
-            {" "}Customized power requirements are reviewed directly by our R&amp;D and electrical application team. We specialize in custom transformers, harsh-environment enclosures, and precise harmonic control.
+      {/* Main Body */}
+      <section className="py-12 sm:py-16">
+        <Container size="md" className="space-y-8">
+          {/* 3-Step Process Strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-l border-[#d8dee6] bg-[#f7f8fa]">
+            <div className="p-4 border-r border-b border-[#d8dee6] space-y-1">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b7280]">Step 01</div>
+              <div className="text-xs font-semibold text-[#111827]">Specify Electrical Parameters</div>
+            </div>
+            <div className="p-4 border-r border-b border-[#d8dee6] space-y-1">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b7280]">Step 02</div>
+              <div className="text-xs font-semibold text-[#111827]">Attach SLD or Spec PDF (Optional)</div>
+            </div>
+            <div className="p-4 border-r border-b border-[#d8dee6] space-y-1">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b7280]">Step 03</div>
+              <div className="text-xs font-semibold text-[#111827]">Engineering Review &amp; Proposal</div>
+            </div>
           </div>
-        </div>
 
-        {serverError && (
-          <div
-            role="alert"
-            className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between mb-6 shadow-xs"
-          >
-            <span>{serverError}</span>
-            <button
-              type="button"
-              onClick={() => setServerError(null)}
-              className="text-rose-600 hover:text-rose-800 font-bold ml-4"
+          {serverError && (
+            <div
+              role="alert"
+              className="p-4 rounded-[4px] bg-[#fef2f2] border border-[#b91c1c]/30 text-[#b91c1c] text-xs flex items-center justify-between"
             >
-              Dismiss
-            </button>
-          </div>
-        )}
-
-
-        {submitted ? (
-          /* Submission Confirmation View */
-          <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center shadow-industrial space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto">
-              <CheckCircle2 className="w-8 h-8" />
+              <span>{serverError}</span>
+              <button
+                type="button"
+                onClick={() => setServerError(null)}
+                className="font-semibold underline ml-4"
+              >
+                Dismiss
+              </button>
             </div>
+          )}
 
-            <div className="space-y-2">
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Custom Engineering Specification Recorded
-              </h2>
-              <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Thank you. Your customized engineering requirement has been captured for evaluation by <strong>Genesis Power Equipments Pvt. Ltd.</strong>
-              </p>
-            </div>
+          {submitted ? (
+            <div className="bg-white rounded-[4px] border border-[#d8dee6] p-8 sm:p-12 text-center space-y-6">
+              <div className="w-14 h-14 rounded-[4px] bg-[#f0fdf4] border border-[#15803d]/30 flex items-center justify-center text-[#15803d] mx-auto">
+                <CheckCircle2 className="w-7 h-7" />
+              </div>
 
-            {/* Simulated Dossier Reference */}
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 max-w-md mx-auto text-left space-y-2.5 text-xs text-slate-700">
-              <div className="flex justify-between border-b border-slate-200 pb-2">
-                <span className="text-slate-500">Requirement Reference:</span>
-                <span className="font-mono font-bold text-slate-900">{requirementReference}</span>
+              <div className="space-y-2">
+                <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#111827] tracking-tight">
+                  Custom Engineering Specification Recorded
+                </h2>
+                <p className="text-sm text-[#4b5563] max-w-md mx-auto leading-relaxed">
+                  Thank you. Your customized engineering requirement has been recorded for evaluation by{" "}
+                  <strong className="text-[#111827]">Genesis Power Equipments Pvt. Ltd.</strong>
+                </p>
               </div>
-              <div className="flex justify-between border-b border-slate-200 pb-2">
-                <span className="text-slate-500">Representative:</span>
-                <span className="font-semibold text-slate-800">{formData.customerName}</span>
-              </div>
-              <div className="flex justify-between border-b border-slate-200 pb-2">
-                <span className="text-slate-500">Company / Plant:</span>
-                <span className="font-semibold text-slate-800">{formData.companyName}</span>
-              </div>
-              <div className="flex justify-between border-b border-slate-200 pb-2">
-                <span className="text-slate-500">Desired Capacity:</span>
-                <span className="font-semibold text-amber-700">{formData.capacity}</span>
-              </div>
-              {selectedFile && (
-                <div className="flex justify-between border-b border-slate-200 pb-2">
-                  <span className="text-slate-500">Attached Drawing:</span>
-                  <span className="font-mono text-slate-800 truncate max-w-[200px]">{selectedFile.name}</span>
+
+              <div className="p-5 rounded-[4px] bg-[#f7f8fa] border border-[#d8dee6] max-w-md mx-auto text-left space-y-2.5 text-xs text-[#4b5563]">
+                <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                  <span>Requirement Reference:</span>
+                  <span className="font-mono font-semibold text-[#111827]">{requirementReference}</span>
                 </div>
-              )}
-              <div className="flex justify-between">
-                <span className="text-slate-500">Official Email:</span>
-                <span className="font-mono text-slate-800">{formData.email}</span>
+                <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                  <span>Representative:</span>
+                  <span className="font-semibold text-[#111827]">{formData.customerName}</span>
+                </div>
+                <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                  <span>Company / Plant:</span>
+                  <span className="font-semibold text-[#111827]">{formData.companyName}</span>
+                </div>
+                <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                  <span>Desired Capacity:</span>
+                  <span className="font-semibold text-[#0f2137]">{formData.capacity}</span>
+                </div>
+                {selectedFile && (
+                  <div className="flex justify-between border-b border-[#d8dee6] pb-2">
+                    <span>Attached Drawing:</span>
+                    <span className="font-mono text-[#111827] truncate max-w-[200px]">{selectedFile.name}</span>
+                  </div>
+                )}
+                <div className="flex justify-between">
+                  <span>Official Email:</span>
+                  <span className="font-mono text-[#111827]">{formData.email}</span>
+                </div>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+                <Button variant="editorialOutline" size="md" onClick={handleReset}>
+                  Submit Another Requirement
+                </Button>
+                <Link to="/products">
+                  <Button variant="editorial" size="md">
+                    View Standard Products
+                  </Button>
+                </Link>
               </div>
             </div>
-
-            <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              Our application engineering department reviews custom technical specifications and will contact your team to discuss electrical drawings and configuration options.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
-              <Button variant="outline" size="md" onClick={handleReset}>
-                Submit Another Requirement
-              </Button>
-              <Link to="/products">
-                <Button variant="accent" size="md">
-                  View Standard Products
-                </Button>
-              </Link>
-            </div>
-          </div>
-        ) : (
-          /* Main Custom Requirement Intake Form */
-          <Card className="shadow-industrial-lg">
-            <CardContent className="p-6 sm:p-10">
+          ) : (
+            <div className="bg-white rounded-[4px] border border-[#d8dee6] p-6 sm:p-10">
               <form onSubmit={handleSubmit} className="space-y-8" noValidate>
                 {/* 1. Client & Facility Details */}
                 <div className="space-y-4">
-                  <div className="space-y-1 border-b border-slate-100 pb-3">
-                    <h3 className="font-heading text-base font-bold text-slate-900 flex items-center gap-2">
-                      <Building2 className="w-4 h-4 text-sky-700" />
+                  <div className="space-y-1 border-b border-[#eef1f5] pb-3">
+                    <h2 className="font-heading text-base font-semibold text-[#111827]">
                       1. Client &amp; Facility Information
-                    </h3>
-                    <p className="text-xs text-slate-500">
+                    </h2>
+                    <p className="text-xs text-[#6b7280]">
                       Primary contact person and plant or hospital location.
                     </p>
                   </div>
@@ -380,7 +379,7 @@ export const CustomizedRequirementPage: React.FC = () => {
                       name="companyName"
                       value={formData.companyName}
                       onChange={handleChange}
-                      placeholder="e.g. Chennai Precision Engineering Ltd."
+                      placeholder="e.g. Precision Engineering Ltd."
                       error={errors.companyName}
                       required
                     />
@@ -393,8 +392,8 @@ export const CustomizedRequirementPage: React.FC = () => {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="k.narayanan@company.com"
-                      leftIcon={<Mail className="w-4 h-4 text-slate-400" />}
+                      placeholder="name@company.com"
+                      leftIcon={<Mail className="w-4 h-4 text-[#6b7280]" />}
                       error={errors.email}
                       required
                     />
@@ -406,7 +405,7 @@ export const CustomizedRequirementPage: React.FC = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+91 94440 00000"
-                      leftIcon={<Phone className="w-4 h-4 text-slate-400" />}
+                      leftIcon={<Phone className="w-4 h-4 text-[#6b7280]" />}
                       error={errors.phone}
                       required
                     />
@@ -415,12 +414,11 @@ export const CustomizedRequirementPage: React.FC = () => {
 
                 {/* 2. Technical Power Parameters */}
                 <div className="space-y-4">
-                  <div className="space-y-1 border-b border-slate-100 pb-3">
-                    <h3 className="font-heading text-base font-bold text-slate-900 flex items-center gap-2">
-                      <Cpu className="w-4 h-4 text-amber-600" />
+                  <div className="space-y-1 border-b border-[#eef1f5] pb-3">
+                    <h2 className="font-heading text-base font-semibold text-[#111827]">
                       2. Electrical Sizing &amp; Parameters
-                    </h3>
-                    <p className="text-xs text-slate-500">
+                    </h2>
+                    <p className="text-xs text-[#6b7280]">
                       Capacity ratings, battery autonomy duration, and equipment class.
                     </p>
                   </div>
@@ -461,7 +459,7 @@ export const CustomizedRequirementPage: React.FC = () => {
                       name="backupRequirements"
                       value={formData.backupRequirements}
                       onChange={handleChange}
-                      placeholder="e.g. 15 minutes, 30 minutes, 2 hours..."
+                      placeholder="e.g. 15 minutes, 30 minutes, 2 hours"
                       helperText="Calculated at 100% full continuous load"
                     />
                   </div>
@@ -469,30 +467,29 @@ export const CustomizedRequirementPage: React.FC = () => {
 
                 {/* 3. Site Constraints & Load Details */}
                 <div className="space-y-4">
-                  <div className="space-y-1 border-b border-slate-100 pb-3">
-                    <h3 className="font-heading text-base font-bold text-slate-900 flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-emerald-600" />
+                  <div className="space-y-1 border-b border-[#eef1f5] pb-3">
+                    <h2 className="font-heading text-base font-semibold text-[#111827]">
                       3. Equipment Information &amp; Site Conditions
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      Load characteristics, environmental constraints, and specific switchgear requirements.
+                    </h2>
+                    <p className="text-xs text-[#6b7280]">
+                      Load characteristics, environmental constraints, and switchgear requirements.
                     </p>
                   </div>
 
-                  <div className="space-y-2">
+                  <div>
                     <Textarea
                       label="Equipment Information & Load Characteristics *"
                       name="equipmentInfo"
                       value={formData.equipmentInfo}
                       onChange={handleChange}
                       rows={3}
-                      placeholder="Describe connected machinery (e.g. Siemens CT scanner, Haas CNC machining center, non-linear harmonic loads, motor inrush factor)..."
+                      placeholder="Describe connected machinery (e.g. CT scanner, CNC machining center, non-linear harmonic loads, motor inrush factor)..."
                       error={errors.equipmentInfo}
                       required
                     />
                   </div>
 
-                  <div className="space-y-2">
+                  <div>
                     <Textarea
                       label="Additional Requirements & Site Constraints"
                       name="additionalRequirements"
@@ -504,25 +501,24 @@ export const CustomizedRequirementPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 4. Document / SLD Upload UI (UI-Only in Phase 2) */}
+                {/* 4. Document / SLD Upload */}
                 <div className="space-y-3">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#111827]">
                     4. Single Line Diagram (SLD) or Technical Drawing (Optional)
                   </label>
 
                   {selectedFile ? (
-                    /* Selected File Chip */
-                    <div className="flex items-center justify-between p-4 rounded-xl bg-sky-50 border border-sky-200">
+                    <div className="flex items-center justify-between p-4 rounded-[4px] bg-[#f7f8fa] border border-[#0f2137]">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-sky-600 text-white flex items-center justify-center flex-shrink-0">
+                        <div className="w-10 h-10 rounded-[4px] bg-[#0f2137] text-white flex items-center justify-center flex-shrink-0">
                           <FileText className="w-5 h-5" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-slate-900 truncate max-w-xs sm:max-w-md">
+                          <div className="text-xs font-semibold text-[#111827] truncate max-w-xs sm:max-w-md">
                             {selectedFile.name}
                           </div>
-                          <div className="text-[11px] text-slate-500">
-                            Size: {selectedFile.size} • Ready for technical review
+                          <div className="text-[11px] text-[#6b7280]">
+                            Size: {selectedFile.size} | Ready for technical review
                           </div>
                         </div>
                       </div>
@@ -530,17 +526,16 @@ export const CustomizedRequirementPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleRemoveFile}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                        className="p-1.5 rounded-[4px] text-[#6b7280] hover:text-[#b91c1c] hover:bg-[#fef2f2] transition-colors"
                         aria-label="Remove attached file"
                       >
                         <X className="w-5 h-5" />
                       </button>
                     </div>
                   ) : (
-                    /* Drag and Drop Zone */
                     <div
                       onClick={() => fileInputRef.current?.click()}
-                      className="border-2 border-dashed border-slate-300 hover:border-sky-500 rounded-2xl p-6 text-center bg-slate-50/60 hover:bg-sky-50/30 transition-all cursor-pointer group"
+                      className="border border-dashed border-[#9ca3af] hover:border-[#0f2137] rounded-[4px] p-6 text-center bg-[#f7f8fa] hover:bg-[#eef1f5] transition-colors cursor-pointer"
                     >
                       <input
                         ref={fileInputRef}
@@ -550,53 +545,52 @@ export const CustomizedRequirementPage: React.FC = () => {
                         className="hidden"
                       />
 
-                      <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-400 group-hover:text-sky-600 group-hover:scale-105 transition-all mx-auto mb-3 shadow-sm">
-                        <UploadCloud className="w-6 h-6" />
+                      <div className="w-10 h-10 rounded-[4px] bg-white border border-[#d8dee6] flex items-center justify-center text-[#0f2137] mx-auto mb-3">
+                        <UploadCloud className="w-5 h-5" />
                       </div>
 
-                      <div className="text-xs font-bold text-slate-800 group-hover:text-sky-700 transition-colors">
+                      <div className="text-xs font-semibold text-[#111827]">
                         Click to upload Electrical Single Line Diagram (SLD) or Technical Specification
                       </div>
-                      <div className="text-[11px] text-slate-500 mt-1">
-                        Format: PDF document up to 10 MB
+                      <div className="text-[11px] text-[#6b7280] mt-1">
+                        PDF format only, maximum file size 10 MB
                       </div>
                     </div>
                   )}
 
                   {fileError && (
-                    <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700">
+                    <div className="p-2.5 rounded-[4px] bg-[#fef2f2] border border-[#b91c1c]/30 text-xs text-[#b91c1c]">
                       {fileError}
                     </div>
                   )}
 
-                  <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
-                    <span>Protected by GenesisConnect encrypted technical document vault. Retained exclusively for engineering review.</span>
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#6b7280]">
+                    <Lock className="w-3.5 h-3.5 text-[#0f2137] flex-shrink-0" aria-hidden="true" />
+                    <span>Stored in a private encrypted document vault and used solely for engineering review.</span>
                   </div>
                 </div>
 
                 {/* Submit Row */}
-                <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <span className="text-xs text-slate-500">
-                    Reviewed by Genesis senior application engineers.
+                <div className="pt-4 border-t border-[#eef1f5] flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <span className="text-xs text-[#6b7280]">
+                    Reviewed by Genesis application engineers.
                   </span>
 
                   <Button
                     type="submit"
-                    variant="accent"
+                    variant="editorial"
                     size="lg"
                     isLoading={isSubmitting}
-                    leftIcon={<Sliders className="w-4 h-4" />}
-                    className="w-full sm:w-auto font-semibold shadow-md"
+                    className="w-full sm:w-auto"
                   >
                     Submit Custom Engineering Requirement
                   </Button>
                 </div>
               </form>
-            </CardContent>
-          </Card>
-        )}
-      </Container>
+            </div>
+          )}
+        </Container>
+      </section>
     </div>
   );
 };
